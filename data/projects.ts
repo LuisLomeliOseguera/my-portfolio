@@ -82,7 +82,7 @@ export const projects: Project[] = [
   { slug: 'music-5', title: 'Music Five', category: 'music', thumbnail: '/music5.jpg', gumletVideoId: 'REPLACE_ME', screengrabs: grabSet('/music5'), credits: creditSet() },
 
   // --- Commercial ---
-  { slug: 'commercial-1', title: 'Commercial One', category: 'commercial', thumbnail: '/commercial1.jpg', gumletVideoId: 'REPLACE_ME', screengrabs: grabSet('/commercial1'), credits: creditSet(), featured: true },
+  { slug: 'commercial-1', title: 'Commercial One', category: 'commercial', thumbnail: '/commercial1.jpg', gumletVideoId: '6b259bfba6e648b41c20a7fa', screengrabs: grabSet('/commercial1'), credits: creditSet(), featured: true },
   {
     slug: 'commercial-2',
     title: 'Los Platos',

@@ -83,7 +83,21 @@ export const projects: Project[] = [
 
   // --- Commercial ---
   { slug: 'commercial-1', title: 'Commercial One', category: 'commercial', thumbnail: '/commercial1.jpg', gumletVideoId: 'REPLACE_ME', screengrabs: grabSet('/commercial1'), credits: creditSet(), featured: true },
-  { slug: 'commercial-2', title: 'Commercial Two', category: 'commercial', thumbnail: '/commercial2.jpg', gumletVideoId: 'REPLACE_ME', screengrabs: grabSet('/commercial2'), credits: creditSet() },
+  {
+    slug: 'commercial-2',
+    title: 'Los Platos',
+    category: 'commercial',
+    thumbnail: '/commercial2.jpg',
+    gumletVideoId: '6b259bfba6e648b41c20a7fa',
+    screengrabs: grabSet('/commercial2'),
+    credits: [
+      { role: 'Director', name: 'Luis Lomeli Oseguera' },
+      { role: 'DP', name: 'Luis Lomeli Oseguera' },
+      { role: 'Editor', name: 'Luis Lomeli Oseguera' },
+      { role: 'Sound Design', name: 'Luis Lomeli Oseguera' },
+      { role: 'Colorist', name: 'Luis Lomeli Oseguera' },
+    ],
+  },
   { slug: 'commercial-3', title: 'Commercial Three', category: 'commercial', thumbnail: '/commercial3.jpg', gumletVideoId: 'REPLACE_ME', screengrabs: grabSet('/commercial3'), credits: creditSet() },
   { slug: 'commercial-4', title: 'Commercial Four', category: 'commercial', thumbnail: '/commercial4.jpg', gumletVideoId: 'REPLACE_ME', screengrabs: grabSet('/commercial4'), credits: creditSet() },
   { slug: 'commercial-5', title: 'Commercial Five', category: 'commercial', thumbnail: '/commercial5.jpg', gumletVideoId: 'REPLACE_ME', screengrabs: grabSet('/commercial5'), credits: creditSet() },

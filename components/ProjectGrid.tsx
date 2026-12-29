@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Project } from '../data/projects'
-import { bodyFont } from '../lib/fonts'
+import { displayFont } from '../lib/fonts'
 
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
   const [hovered, setHovered] = useState<string | null>(null)
@@ -66,13 +66,11 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
                 }}
               >
                 <span
-                  className={bodyFont.className}
+                  className={displayFont.className}
                   style={{
                     color: '#ffffff',
-                    fontSize: 15,
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.04em',
+                    fontSize: 22,
+                    letterSpacing: '0.01em',
                   }}
                 >
                   {project.title}

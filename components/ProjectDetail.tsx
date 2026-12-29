@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import type { Credit, Project } from '../data/projects'
-import { bodyFont } from '../lib/fonts'
+import { bodyFont, displayFont } from '../lib/fonts'
 
 // Roles that are treated as part of the edit when the same person also has
 // an "Editor" credit on this project — e.g. Luis doing his own sound design
@@ -104,7 +104,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
       </div>
 
       <h1
-        className={`${bodyFont.className} project-title`}
+        className={`${displayFont.className} project-title`}
         style={{
           fontSize: 40,
           lineHeight: 1.1,

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Project } from '../data/projects'
+import { displayFont } from '../lib/fonts'
 
 export default function FeaturedStrip({ projects }: { projects: Project[] }) {
   return (
@@ -38,7 +39,7 @@ export default function FeaturedStrip({ projects }: { projects: Project[] }) {
               style={{ objectFit: 'cover' }}
             />
           </div>
-          <div style={{ marginTop: 8, fontSize: 11, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+          <div className={displayFont.className} style={{ marginTop: 8, fontSize: 15 }}>
             {project.title}
           </div>
           <div style={{ fontSize: 11, letterSpacing: '0.05em', textTransform: 'uppercase', opacity: 0.5 }}>

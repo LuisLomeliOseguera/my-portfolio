@@ -9,9 +9,17 @@ export type Project = {
   title: string
   category: Category
   thumbnail: string
+  // Native aspect ratio of this project's actual footage (e.g. '4/3', '16/9',
+  // '2.35/1'). Drives both the category-grid thumbnail box and the project
+  // page's hero video container, so nothing gets letterboxed/pillarboxed
+  // into a one-size-fits-all box. Defaults to '16/9' when omitted.
+  aspect?: string
   gumletVideoId: string
   screengrabs: Screengrab[]
   credits: Credit[]
+  // Optional awards/festival/accolades text. Renders only when present —
+  // leave unset (or empty array) for projects with nothing to note, and the
+  // section takes up zero space rather than showing an empty block.
   notes?: string[]
   featured?: boolean
 }
@@ -39,7 +47,10 @@ function seededRandom(seed: string): () => number {
 }
 
 const WIDTH_POOL = [220, 260, 300, 340, 380, 420, 460, 500]
-const ASPECT_POOL = ['16/9'] // screengrabs are frames from horizontal video, so aspect stays fixed; only size varies
+// Landscape only — nothing taller than 4:3, ranging up to the 2.35:1
+// anamorphic end. Real variety in shape, not just width, so screengrabs
+// read as a masonry of actual frames rather than one uniform box resized.
+const ASPECT_POOL = ['2.35/1', '1.85/1', '16/9', '3/2', '4/3']
 
 function grabSet(prefix: string): Screengrab[] {
   const rand = seededRandom(prefix)
@@ -88,6 +99,7 @@ export const projects: Project[] = [
     title: 'Los Platos',
     category: 'commercial',
     thumbnail: '/commercial2.jpg',
+    aspect: '4/3',
     gumletVideoId: '6b259bfba6e648b41c20a7fa',
     screengrabs: grabSet('/commercial2'),
     credits: [

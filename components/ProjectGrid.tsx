@@ -10,14 +10,25 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
   const [hovered, setHovered] = useState<string | null>(null)
 
   return (
-    <main style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+    <main
+      className="project-masonry"
+      style={{
+        columnCount: 1,
+        columnGap: 28,
+      }}
+    >
+      <style>{`
+        .project-masonry { column-count: 1; }
+        @media (min-width: 720px) { .project-masonry { column-count: 2; } }
+        @media (min-width: 1100px) { .project-masonry { column-count: 3; } }
+      `}</style>
       {projects.map((project) => {
         const isHovered = hovered === project.slug
         return (
           <Link
             key={project.slug}
             href={`/project/${project.slug}`}
-            style={{ textDecoration: 'none' }}
+            style={{ textDecoration: 'none', display: 'block', breakInside: 'avoid', marginBottom: 28 }}
             onMouseEnter={() => setHovered(project.slug)}
             onMouseLeave={() => setHovered(null)}
           >
@@ -25,7 +36,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
               style={{
                 position: 'relative',
                 width: '100%',
-                aspectRatio: '16/9',
+                aspectRatio: project.aspect ?? '16/9',
                 overflow: 'hidden',
                 cursor: 'pointer',
               }}
@@ -34,11 +45,11 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
                 src={project.thumbnail}
                 alt={project.title}
                 fill
-                sizes="100vw"
+                sizes="(min-width: 1100px) 33vw, (min-width: 720px) 50vw, 100vw"
                 style={{
                   objectFit: 'cover',
                   transition: 'transform 0.6s ease',
-                  transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+                  transform: isHovered ? 'scale(1.045)' : 'scale(1)',
                 }}
               />
 
@@ -46,21 +57,22 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'rgba(0,0,0,0.3)',
+                  background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0) 70%)',
                   opacity: isHovered ? 1 : 0,
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'opacity 0.4s ease',
+                  alignItems: 'flex-end',
+                  padding: 14,
+                  transition: 'opacity 0.35s ease',
                 }}
               >
                 <span
                   className={bodyFont.className}
                   style={{
                     color: '#ffffff',
-                    fontSize: 24,
+                    fontSize: 15,
+                    fontWeight: 800,
                     textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
+                    letterSpacing: '0.04em',
                   }}
                 >
                   {project.title}

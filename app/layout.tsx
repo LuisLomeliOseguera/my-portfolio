@@ -1,5 +1,5 @@
 import Navbar from './navbar'
-import { bodyFont } from '../lib/fonts'
+import { displayFont } from '../lib/fonts'
 
 export const metadata = {
   title: 'Luis Lomeli Oseguera – Cinematographer',
@@ -13,7 +13,7 @@ export default function RootLayout({
   return (
     <html>
       <body
-        className={bodyFont.className}
+        className={displayFont.className}
         style={{
           margin: 0,
           background: 'var(--bg)',

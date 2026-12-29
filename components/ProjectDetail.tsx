@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import type { Credit, Project } from '../data/projects'
-import { bodyFont, displayFont } from '../lib/fonts'
+import { displayFont } from '../lib/fonts'
 
 // Roles that are treated as part of the edit when the same person also has
 // an "Editor" credit on this project — e.g. Luis doing his own sound design
